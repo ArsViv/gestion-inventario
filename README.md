@@ -76,3 +76,34 @@ curl -X POST http://localhost:8080/lotes/despacho-fefo \
 curl http://localhost:8080/lotes/trazabilidad/L-2027-01
 ```
 
+## 1. Criterios de Selección (Mantenibilidad, Ecosistema, Productividad y Seguridad de Tipos)
+
+   Java 21 + Spring Boot + Maven: se priorizó la seguridad de tipos en tiempo de compilación, la mantenibilidad mediante una arquitectura por capas y paquetes (config, model, dto, store, controller), un ecosistema robusto para APIs REST y validaciones (jakarta.validation, manejo de excepciones HTTP), y productividad apoyada en la inyección de dependencias de Spring, estructuras concurrentes de la librería estándar (ConcurrentHashMap, CopyOnWriteArrayList) y compilación reproducible con Maven.
+
+## 2. Sistemas de Tipos (Dinámico y Fuerte vs. Estático vs. Débil)
+
+La diferencia central está en cuándo se comprueban los tipos (en compilación o en ejecución) y en qué tan estricto es el lenguaje al combinar o convertir tipos distintos:
+
+    Tipado dinámico y fuerte (Python):
+
+        Dinámico: las variables no llevan un tipo fijo declarado de antemano; su tipo se asocia al valor en tiempo de ejecución y puede cambiar al reasignar.
+
+        Fuerte: el lenguaje no realiza coerciones implícitas arbitrarias entre tipos incompatibles (por ejemplo, intentar sumar "5" + 2 lanza un TypeError en vez de adivinar una conversión).
+
+    Tipado estático (Java, C, Go):
+
+        Los tipos de variables, parámetros y retornos se verifican en tiempo de compilación antes de ejecutar el programa, lo que permite atrapar errores de tipo temprano y dar mayor claridad de contrato en APIs y modelos de dominio (como LocalDate, int, enum o record en Java).
+
+    Tipado débil (JavaScript):
+
+        Permite coerciones implícitas mucho más amplias entre tipos distintos según el operador o contexto (por ejemplo, "5" + 2 produce "52" por concatenación de texto, mientras "5" - 2 convierte a número y produce 3), lo que facilita ciertas expresiones rápidas pero exige más cuidado para evitar conversiones silenciosas inesperadas.
+
+## 3. Paradigmas Aplicados
+
+En el sistema de inventario y trazabilidad FEFO ya conviven los tres paradigmas:
+
+    Imperativo / estructurado: se refleja en el control explícito del flujo con condicionales, validaciones paso a paso y bucles con acumuladores (como el recorrido secuencial de lotes en el despacho FEFO para ir descontando unidades hasta cubrir la cantidad solicitada).
+
+    Orientado a objetos: se expresa en el encapsulamiento de estado y comportamiento dentro de la entidad de lote (LotItem, con sus atributos y métodos de negocio como descontar stock o evaluar vencimiento) y en la organización modular por responsabilidades (model, dto, store, controller, config).
+
+    Funcional: está presente en el uso de flujos declarativos (Stream, filter, sorted, map, toList), comparadores (Comparator.comparing) y expresiones lambda para filtrar lotes vigentes, ordenarlos por fecha de vencimiento y consultar la trazabilidad, además de estructuras inmutables (record) para DTOs y registros de movimiento.
