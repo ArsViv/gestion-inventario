@@ -1,0 +1,9 @@
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/InventarioFefoApp.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/config/AppConfig.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/controller/LotController.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/dto/LotDtos.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/model/LotItem.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/model/LotStatus.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/model/MovementRecord.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/model/MovementType.java
+/home/atlas/gestion-inventario/inventario-fefo/src/main/java/com/inventario/store/InMemoryLotStore.java
