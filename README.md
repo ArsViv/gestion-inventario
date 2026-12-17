@@ -48,7 +48,7 @@ Desde la raíz del proyecto (~/gestion-inventario/inventario-fefo):
 mvn test-compile
 mvn spring-boot:run
 
-Endpoints (LotController.java)
+Endpoints en LotController.java
 
 ## Ejemplo de Uso y Respuesta (curl)
 Bash
@@ -75,3 +75,4 @@ curl -X POST http://localhost:8080/lotes/despacho-fefo \
 ```
 curl http://localhost:8080/lotes/trazabilidad/L-2027-01
 ```
+
