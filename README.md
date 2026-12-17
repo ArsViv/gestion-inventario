@@ -50,22 +50,25 @@ mvn spring-boot:run
 
 Endpoints (LotController.java)
 
-### Ejemplo de Uso y Respuesta (curl)
+## Ejemplo de Uso y Respuesta (curl)
 Bash
 
-# 1. Registrar lotes con distintas fechas de vencimiento
-curl -X POST http://localhost:8080/lotes \
+### 1. Registrar lotes con distintas fechas de vencimiento
+```curl -X POST http://localhost:8080/lotes \
   -H "Content-Type: application/json" \
   -d '{"codigoLote":"L-2027-02","producto":"Harina","cantidad":50,"fechaVencimiento":"2027-02-15"}'
 
 curl -X POST http://localhost:8080/lotes \
   -H "Content-Type: application/json" \
   -d '{"codigoLote":"L-2027-01","producto":"Harina","cantidad":30,"fechaVencimiento":"2027-01-10"}'
+```
 
-# 2. Despachar 40 unidades bajo FEFO
-curl -X POST http://localhost:8080/lotes/despacho-fefo \
+### 2. Despachar 40 unidades bajo FEFO
+```curl -X POST http://localhost:8080/lotes/despacho-fefo \
   -H "Content-Type: application/json" \
   -d '{"producto":"Harina","cantidadSolicitada":40}'
+```
 
-# 3. Consultar trazabilidad del lote L-2027-01
-curl http://localhost:8080/lotes/trazabilidad/L-2027-01
+### 3. Consultar trazabilidad del lote L-2027-01
+```curl http://localhost:8080/lotes/trazabilidad/L-2027-01
+```
