@@ -1,0 +1,39 @@
+version: 1
+findings:
+  - id: "appcat::java-version-upgrade::5434f3d97150"
+    skill: "appcat::java-version-upgrade"
+    source: "appcat"
+    severity: "high"
+    title: "Java Version Has Reached the End of Support"
+    location: "inventario-fefo/pom.xml"
+    line: 21
+    first_seen: "2026-12-16T23:19:02.759Z"
+    last_seen: "2026-12-16T23:19:02.759Z"
+    state: "new"
+    state_changed_at: "2026-12-16T23:19:02.759Z"
+    state_reason: ""
+    rationale: "The application is using a Java version that has reached the end of support. It is strongly recommended to plan and execute a migration strategy to upgrade your application to a supported Java version.\nSupported Java versions receive long-term support (LTS) from the Java community, including bug fixes and updates. Migrating to a supported version provides you with a stable and well-maintained platform for your application."
+    evidence: "AppCAT rules: azure-java-version-01000"
+    runs:
+      - "20261216191800"
+    effort: 8
+  - id: "appcat::containerization::bd2411e82bfa"
+    skill: "appcat::containerization"
+    source: "appcat"
+    severity: "high"
+    title: "No Dockerfile found"
+    location: "(unknown)"
+    line: null
+    first_seen: "2026-12-16T23:19:02.759Z"
+    last_seen: "2026-12-16T23:19:02.759Z"
+    state: "new"
+    state_changed_at: "2026-12-16T23:19:02.759Z"
+    state_reason: ""
+    rationale: "No Dockerfile was found in the project. This suggests the application may not yet be containerized. \nConsider creating a Dockerfile to enable container-based replatforming to Azure services such as Azure Container Apps or AKS."
+    evidence: "AppCAT rules: dockerfile-00000"
+    links:
+      - url: "https://www.baeldung.com/java-dockerize-app"
+        title: "Dockerizing a Java Application"
+    runs:
+      - "20261216191800"
+    effort: 3

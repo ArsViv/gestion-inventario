@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "github-copilot-modernization/normalized-assessment",
+  "metadata": {
+    "id": "20261216191800",
+    "runId": "20261216191800",
+    "generatedAt": "2026-12-16T23:19:06.456Z",
+    "analysisStartTime": "2026-12-16T23:18:11.388Z",
+    "analysisEndTime": "2026-12-16T23:19:06.456Z",
+    "status": "completed",
+    "domains": [
+      "java-upgrade",
+      "cloud-readiness"
+    ],
+    "language": "java",
+    "intent": {
+      "version": 1,
+      "captured_at": "2026-12-16T23:18:11.388Z",
+      "language": "java",
+      "selected_groups": [
+        "java-upgrade",
+        "cloud-readiness"
+      ],
+      "analysis_coverage": "issue-only",
+      "coverage_source": "default"
+    },
+    "totalFindings": 2,
+    "totalActionableFindings": 2,
+    "totalTrackedFindings": 2
+  },
+  "categories": [
+    {
+      "category": "Java Version Has Reached the End of Support",
+      "categoryId": "appcat::java-version-upgrade::5434f3d97150",
+      "sourceSkill": "appcat::java-version-upgrade",
+      "issues": [
+        {
+          "id": "appcat::java-version-upgrade::5434f3d97150",
+          "skill": "appcat::java-version-upgrade",
+          "source": "appcat",
+          "severity": "high",
+          "title": "Java Version Has Reached the End of Support",
+          "location": "inventario-fefo/pom.xml",
+          "line": 21,
+          "first_seen": "2026-12-16T23:19:02.759Z",
+          "last_seen": "2026-12-16T23:19:02.759Z",
+          "state": "new",
+          "state_changed_at": "2026-12-16T23:19:02.759Z",
+          "state_reason": "",
+          "rationale": "The application is using a Java version that has reached the end of support. It is strongly recommended to plan and execute a migration strategy to upgrade your application to a supported Java version.\nSupported Java versions receive long-term support (LTS) from the Java community, including bug fixes and updates. Migrating to a supported version provides you with a stable and well-maintained platform for your application.",
+          "evidence": "AppCAT rules: azure-java-version-01000",
+          "runs": [
+            "20261216191800"
+          ],
+          "effort": 8
+        }
+      ],
+      "solutions": [
+        {
+          "solutionId": "java-version-upgrade",
+          "name": "Upgrade Java Version",
+          "description": "Upgrade to the latest stable version of Java for improved security, performance, and compatibility.",
+          "kbId": "java-version-upgrade"
+        }
+      ]
+    },
+    {
+      "category": "No Dockerfile found",
+      "categoryId": "appcat::containerization::bd2411e82bfa",
+      "sourceSkill": "appcat::containerization",
+      "issues": [
+        {
+          "id": "appcat::containerization::bd2411e82bfa",
+          "skill": "appcat::containerization",
+          "source": "appcat",
+          "severity": "high",
+          "title": "No Dockerfile found",
+          "location": "(unknown)",
+          "line": null,
+          "first_seen": "2026-12-16T23:19:02.759Z",
+          "last_seen": "2026-12-16T23:19:02.759Z",
+          "state": "new",
+          "state_changed_at": "2026-12-16T23:19:02.759Z",
+          "state_reason": "",
+          "rationale": "No Dockerfile was found in the project. This suggests the application may not yet be containerized. \nConsider creating a Dockerfile to enable container-based replatforming to Azure services such as Azure Container Apps or AKS.",
+          "evidence": "AppCAT rules: dockerfile-00000",
+          "links": [
+            {
+              "url": "https://www.baeldung.com/java-dockerize-app",
+              "title": "Dockerizing a Java Application"
+            }
+          ],
+          "runs": [
+            "20261216191800"
+          ],
+          "effort": 3
+        }
+      ],
+      "solutions": [
+        {
+          "solutionId": "containerization-copilot-agent",
+          "name": "Containerize Java Application for Container Readiness",
+          "description": "The app does not have a Dockerfile and/or is not container-ready. Use Agent Mode with Copilot to create and execute a containerization plan.",
+          "kbId": "containerization-copilot-agent"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "appcat::java-version-upgrade::5434f3d97150",
+      "skill": "appcat::java-version-upgrade",
+      "source": "appcat",
+      "severity": "high",
+      "title": "Java Version Has Reached the End of Support",
+      "location": "inventario-fefo/pom.xml",
+      "line": 21,
+      "first_seen": "2026-12-16T23:19:02.759Z",
+      "last_seen": "2026-12-16T23:19:02.759Z",
+      "state": "new",
+      "state_changed_at": "2026-12-16T23:19:02.759Z",
+      "state_reason": "",
+      "rationale": "The application is using a Java version that has reached the end of support. It is strongly recommended to plan and execute a migration strategy to upgrade your application to a supported Java version.\nSupported Java versions receive long-term support (LTS) from the Java community, including bug fixes and updates. Migrating to a supported version provides you with a stable and well-maintained platform for your application.",
+      "evidence": "AppCAT rules: azure-java-version-01000",
+      "runs": [
+        "20261216191800"
+      ],
+      "effort": 8
+    },
+    {
+      "id": "appcat::containerization::bd2411e82bfa",
+      "skill": "appcat::containerization",
+      "source": "appcat",
+      "severity": "high",
+      "title": "No Dockerfile found",
+      "location": "(unknown)",
+      "line": null,
+      "first_seen": "2026-12-16T23:19:02.759Z",
+      "last_seen": "2026-12-16T23:19:02.759Z",
+      "state": "new",
+      "state_changed_at": "2026-12-16T23:19:02.759Z",
+      "state_reason": "",
+      "rationale": "No Dockerfile was found in the project. This suggests the application may not yet be containerized. \nConsider creating a Dockerfile to enable container-based replatforming to Azure services such as Azure Container Apps or AKS.",
+      "evidence": "AppCAT rules: dockerfile-00000",
+      "links": [
+        {
+          "url": "https://www.baeldung.com/java-dockerize-app",
+          "title": "Dockerizing a Java Application"
+        }
+      ],
+      "runs": [
+        "20261216191800"
+      ],
+      "effort": 3
+    }
+  ],
+  "security": [
+    {
+      "id": "appcat::java-version-upgrade::5434f3d97150",
+      "skill": "appcat::java-version-upgrade",
+      "source": "appcat",
+      "severity": "high",
+      "title": "Java Version Has Reached the End of Support",
+      "location": "inventario-fefo/pom.xml",
+      "line": 21,
+      "first_seen": "2026-12-16T23:19:02.759Z",
+      "last_seen": "2026-12-16T23:19:02.759Z",
+      "state": "new",
+      "state_changed_at": "2026-12-16T23:19:02.759Z",
+      "state_reason": "",
+      "rationale": "The application is using a Java version that has reached the end of support. It is strongly recommended to plan and execute a migration strategy to upgrade your application to a supported Java version.\nSupported Java versions receive long-term support (LTS) from the Java community, including bug fixes and updates. Migrating to a supported version provides you with a stable and well-maintained platform for your application.",
+      "evidence": "AppCAT rules: azure-java-version-01000",
+      "runs": [
+        "20261216191800"
+      ],
+      "effort": 8
+    },
+    {
+      "id": "appcat::containerization::bd2411e82bfa",
+      "skill": "appcat::containerization",
+      "source": "appcat",
+      "severity": "high",
+      "title": "No Dockerfile found",
+      "location": "(unknown)",
+      "line": null,
+      "first_seen": "2026-12-16T23:19:02.759Z",
+      "last_seen": "2026-12-16T23:19:02.759Z",
+      "state": "new",
+      "state_changed_at": "2026-12-16T23:19:02.759Z",
+      "state_reason": "",
+      "rationale": "No Dockerfile was found in the project. This suggests the application may not yet be containerized. \nConsider creating a Dockerfile to enable container-based replatforming to Azure services such as Azure Container Apps or AKS.",
+      "evidence": "AppCAT rules: dockerfile-00000",
+      "links": [
+        {
+          "url": "https://www.baeldung.com/java-dockerize-app",
+          "title": "Dockerizing a Java Application"
+        }
+      ],
+      "runs": [
+        "20261216191800"
+      ],
+      "effort": 3
+    }
+  ]
+}
