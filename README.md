@@ -32,16 +32,16 @@ src/main/java/com/inventario/
 ├── store/
 │   └── InMemoryLotStore.java        # Almacén en memoria, algoritmo FEFO y trazabilidad
 └── controller/
-    └── LotController.java           # Controlador REST y manejo de errores HTTP
+    └── LotController.java           # Controlador REST y manejo de errores HTTP```
 
+---
 
-
-Requisitos Previos
+## Requisitos Previos
 
 JDK 21 instalado y configurado (java -version).
 Apache Maven instalado (mvn -version).
 
-Compilación y Ejecución
+### Compilación y Ejecución
 
 Desde la raíz del proyecto (~/gestion-inventario/inventario-fefo):
 mvn test-compile
@@ -49,7 +49,7 @@ mvn spring-boot:run
 
 Endpoints (LotController.java)
 
-Ejemplo de Uso y Respuesta (curl)
+### Ejemplo de Uso y Respuesta (curl)
 Bash
 
 # 1. Registrar lotes con distintas fechas de vencimiento
