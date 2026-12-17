@@ -32,7 +32,8 @@ src/main/java/com/inventario/
 ├── store/
 │   └── InMemoryLotStore.java        # Almacén en memoria, algoritmo FEFO y trazabilidad
 └── controller/
-    └── LotController.java           # Controlador REST y manejo de errores HTTP```
+    └── LotController.java           # Controlador REST y manejo de errores HTTP
+```
 
 ---
 
