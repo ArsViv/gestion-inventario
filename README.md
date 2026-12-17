@@ -54,7 +54,8 @@ Endpoints (LotController.java)
 Bash
 
 ### 1. Registrar lotes con distintas fechas de vencimiento
-```curl -X POST http://localhost:8080/lotes \
+```
+curl -X POST http://localhost:8080/lotes \
   -H "Content-Type: application/json" \
   -d '{"codigoLote":"L-2027-02","producto":"Harina","cantidad":50,"fechaVencimiento":"2027-02-15"}'
 
@@ -64,11 +65,13 @@ curl -X POST http://localhost:8080/lotes \
 ```
 
 ### 2. Despachar 40 unidades bajo FEFO
-```curl -X POST http://localhost:8080/lotes/despacho-fefo \
+```
+curl -X POST http://localhost:8080/lotes/despacho-fefo \
   -H "Content-Type: application/json" \
   -d '{"producto":"Harina","cantidadSolicitada":40}'
 ```
 
 ### 3. Consultar trazabilidad del lote L-2027-01
-```curl http://localhost:8080/lotes/trazabilidad/L-2027-01
+```
+curl http://localhost:8080/lotes/trazabilidad/L-2027-01
 ```
